@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Covren Production Prospect Widget Host</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+        background: #f4f6f8;
+        color: #15202b;
+      }
+
+      body {
+        margin: 0;
+        padding: 40px 20px 64px;
+      }
+
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: #fff;
+        border: 1px solid #d6dde5;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(21, 32, 43, 0.08);
+        margin-bottom: 20px;
+      }
+
+      h1,
+      h2 {
+        margin-top: 0;
+      }
+
+      .hint {
+        color: #51606f;
+        font-size: 0.95rem;
+      }
+
+      .pill-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+
+      .pill {
+        border: 1px solid #c7d1db;
+        border-radius: 999px;
+        padding: 8px 12px;
+        background: #f9fbfc;
+      }
+
+      .inline-help {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+
+      button[data-covren-help],
+      button[data-covren-query] {
+        cursor: pointer;
+        border: none;
+        border-radius: 999px;
+        padding: 10px 14px;
+        font: inherit;
+        background: #12b08a;
+        color: #fff;
+      }
+
+      code,
+      abbr {
+        background: #eef3f7;
+        border-radius: 6px;
+        padding: 2px 6px;
+      }
+    </style>
+
+    <!--
+      PLACEHOLDER VALUES — will be replaced during runbook step 11 with real
+      credentials from the Covren delivery tab.
+    -->
+    <script
+      src="https://www.covren.net/widget/v1/covren-widget.js"
+      data-base-url="https://www.covren.net"
+      data-tenant-id="__TENANT_ID__"
+      data-delivery-key="__DELIVERY_KEY__"
+      data-end-user-id="production-prospect-user"
+      data-user-role="admin"
+      data-covren-page-key="production-prospect-journey"
+      async
+    ></script>
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <h1>Production Prospect Journey Widget Host</h1>
+        <p class="hint">
+          Use this page for the production walkthrough's external embed proof.
+          Approved content should render here on a separate origin, not only in
+          Covren's preview shell.
+        </p>
+        <div class="pill-row">
+          <span class="pill">Separate-origin host required</span>
+          <span class="pill">Expected moment: What's New</span>
+          <span class="pill">Expected interaction: help or query</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>What's New</h2>
+        <p class="hint">
+          This container should populate with approved customer-facing content
+          after the PR-based flow is approved.
+        </p>
+        <div data-covren-whats-new></div>
+      </section>
+
+      <section class="card">
+        <h2>Interactive Surfaces</h2>
+        <p class="hint">
+          Use one of these controls during the walkthrough so a real widget
+          event is emitted for analytics and onboarding progression.
+        </p>
+        <div class="inline-help">
+          <button type="button" data-covren-help>Ask Covren</button>
+          <button
+            type="button"
+            data-covren-query="What changed in the reports export workflow?"
+          >
+            Ask about reports export
+          </button>
+        </div>
+        <p style="margin-top: 16px;">
+          Hover terminology example:
+          <abbr data-covren-element="reports/export">CSV export</abbr>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
